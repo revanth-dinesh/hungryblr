@@ -623,7 +623,14 @@ header{
 .jf-note{text-align:center;font-size:12.5px;color:#888;margin-top:14px;}
 .jf-success{display:none;text-align:center;padding:30px 10px;}
 .jf-success.show{display:block;}
-.jf-success .check{font-size:48px;margin-bottom:18px;}
+.jf-success .check{
+  width:64px;height:64px;border-radius:14px;
+  background:var(--yellow);
+  display:inline-flex;align-items:center;justify-content:center;
+  margin-bottom:22px;
+  font-weight:900;font-size:32px;color:var(--black);
+  font-family:'Barlow Condensed',sans-serif;
+}
 .jf-success h3{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:30px;color:#fff;text-transform:uppercase;margin-bottom:14px;}
 .jf-success p{font-size:15px;color:#bbb;margin-bottom:26px;line-height:1.6;}
 .jf-error{display:none;color:#ff6b5e;font-size:13.5px;text-align:center;margin-top:14px;}
@@ -858,7 +865,7 @@ footer{background:var(--black);color:#888;padding:56px 0 28px;border-top:1px sol
       </form>
 
       <div class="jf-success" id="jfSuccess">
-        <div class="check">✅</div>
+        <div class="check">✓</div>
         <h3>You're in.</h3>
         <p>Tap below to join the HUNGRYBLR community group — you'll start getting event invites, updates, and the monthly newsletter right away.</p>
         <a href="https://chat.whatsapp.com/FvfD4N0HpwfGSEfcq5laUf?mode=gi_t" target="_blank" rel="noopener" class="btn btn-yellow">Join the Community Group →</a>
