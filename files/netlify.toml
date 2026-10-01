@@ -1,0 +1,40 @@
+# Netlify configuration for hungryblr.in
+# Note: Netlify issues a free SSL certificate and can force HTTPS automatically.
+# Turn that on in: Site settings -> Domain management -> HTTPS -> "Verify DNS configuration"
+# then toggle "Force TLS connections". That one dashboard toggle is what actually
+# forces HTTP -> HTTPS; this file does not need a redirect rule for that.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), camera=(), microphone=()"
+
+# Cache the OG image and other rarely-changing image assets aggressively
+[[headers]]
+  for = "/og-image.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/favicon.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/logo-footer.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/founder-revanth.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Custom 404 page (see 404.html)
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Founder's Table — Issue 01 | HUNGRYBLR</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bitter:wght@600;700&display=swap');
+  :root{--black:#000000;--gold:#FFB800;--offwhite:#F5F5F0;--ink:#1a1a1a;--muted:#5c5c56;--card:#ffffff;--border:#e5e3da;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--offwhite);color:var(--ink);font-family:'Inter',Arial,Helvetica,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{color:var(--black);}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+  header.top{background:var(--black);padding:36px 0 30px;}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  .brand{color:var(--gold);font-weight:800;letter-spacing:3px;font-size:15px;text-transform:uppercase;}
+  .issue-date{color:var(--offwhite);opacity:.75;font-size:13px;letter-spacing:1px;text-transform:uppercase;}
+  .hero{background:var(--black);padding:8px 0 64px;}
+  .hero .kicker{color:var(--gold);font-weight:700;letter-spacing:2px;font-size:13px;text-transform:uppercase;margin-bottom:14px;}
+  .hero h1{font-family:'Bitter',Georgia,serif;color:var(--offwhite);font-size:35px;line-height:1.18;margin:0 0 18px;font-weight:700;}
+  .hero p{color:#cfcfc7;font-size:17px;max-width:640px;margin:0;}
+  main{padding:48px 0 20px;}
+  .section{margin-bottom:52px;}
+  .section .tag{display:inline-block;background:var(--gold);color:var(--black);font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;border-radius:3px;margin-bottom:16px;}
+  .section h2{font-family:'Bitter',Georgia,serif;font-size:27px;line-height:1.25;margin:0 0 18px;color:var(--black);}
+  .section p{font-size:16px;color:var(--ink);margin:0 0 16px;}
+  .section p.lede{font-size:17px;color:var(--muted);}
+  .section strong{color:var(--black);}
+  .stat-row{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0 4px;}
+  .stat{flex:1 1 200px;background:var(--black);color:var(--offwhite);border-radius:10px;padding:22px 20px;}
+  .stat .num{font-family:'Bitter',Georgia,serif;color:var(--gold);font-size:24px;font-weight:700;display:block;margin-bottom:4px;}
+  .stat .label{font-size:13px;color:#cfcfc7;}
+  .trend{border-left:3px solid var(--gold);padding:4px 0 4px 20px;margin:22px 0;}
+  .trend h3{margin:0 0 6px;font-size:17px;color:var(--black);}
+  .trend .verdict{font-weight:700;color:var(--black);}
+  .trend p{margin:0 0 10px;font-size:15px;color:var(--ink);}
+  .trend p.global{color:var(--muted);}
+  .takeaway{background:var(--gold);border-radius:10px;padding:28px 30px;}
+  .takeaway .tag{background:var(--black)!important;color:var(--gold)!important;}
+  .takeaway h2{color:var(--black);}
+  .takeaway p{color:var(--black);font-size:16px;}
+  .ask{background:var(--black);border-radius:10px;padding:30px;}
+  .ask .tag{background:var(--gold);color:var(--black);}
+  .ask h2{color:var(--offwhite);}
+  .ask p{color:#cfcfc7!important;font-size:16px;margin-bottom:10px;}
+  .ask p strong{color:var(--gold)!important;}
+  .watch{background:var(--card);border:1px dashed var(--border);border-radius:10px;padding:18px 22px;margin:22px 0;}
+  .watch p{margin:0!important;font-size:14.5px!important;color:var(--muted)!important;}
+  .watch strong{color:var(--black);}
+  footer{background:var(--black);padding:40px 0;margin-top:20px;}
+  footer .wrap{color:#a9a9a1;font-size:13px;}
+  footer .brand-line{color:var(--gold);font-weight:800;letter-spacing:2px;font-size:14px;margin-bottom:10px;text-transform:uppercase;}
+  footer p{margin:0 0 10px;line-height:1.7;}
+  footer a{color:#cfcfc7;text-decoration:underline;}
+  .disclaimer{font-size:12.5px;color:#a9a9a1;font-style:italic;border-top:1px dashed #333;padding-top:16px;margin-top:8px;}
+  @media (max-width:600px){.hero h1{font-size:26px;}.section h2{font-size:22px;}.stat-row{gap:12px;}}
+
+.section ul{margin:0 0 16px;padding-left:22px}.section li{margin-bottom:8px;font-size:16px}.card{background:#fff;border:1px solid #e5e3da;border-radius:10px;padding:26px 28px;margin:18px 0}.card h3{margin:0 0 8px;font-size:17px}.card p{margin:0!important;font-size:15px!important;color:#5c5c56!important}
+
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand">HUNGRYBLR</div>
+<div class="issue-date"><a href="index.html" style="color:#FFB800;text-decoration:none;font-weight:700">&larr; All issues</a> &nbsp;&middot;&nbsp; Issue 01 &middot; September 2, 2026</div></div></header>
+<section class="hero"><div class="wrap"><div class="kicker">The Founder's Table</div><h1>Bengaluru's commission fight just became a national test case</h1><p>Bangalore's founder community for food, beverage &amp; FMCG brands. This issue covers both HUNGRYBLR verticals — restaurant/foodservice and FMCG/D2C — since most weeks the same platform and cost pressures hit both rooms at once.</p></div></section>
+<main><div class="wrap">
+<div class="section"><span class="tag">The Big Story</span><h2>Bengaluru's commission fight just became a national test case</h2><p>If you run a restaurant, café or cloud kitchen anywhere in India, pay attention to what's happening in your own city right now — because whatever gets decided here is about to become everyone's opening offer.</p>
+<p><strong>What happened:</strong> On July 29, the Bruhat Bengaluru Hotels Association (BBHA) announced it would boycott Swiggy and Zomato starting August 15, backed publicly by the National Restaurant Association of India (NRAI). The trigger: listed commissions of 8–28%, on top of GST, TDS, payment gateway fees, and — the real sticking point — deep discounts and "advertising" charges that restaurants say they never approved. Once everything is counted, several operators put their real deduction at 40–45% of the bill.</p>
+<p>After direct talks with Swiggy CEO Rohit Kapoor, the boycott was deferred to August 31 to give both platforms time to respond. As of the last confirmed update (August 7), Zomato had reportedly resolved most of BBHA's issues; Swiggy's response was still pending. The demands on the table: a 22% commission cap for new restaurant partners, a transparent, itemized payout breakdown, an end to auto-renewed marketing charges, removal of add-on fees, and a weekly helpdesk instead of the current support runaround.</p>
+<p><strong>Why it matters beyond Bengaluru:</strong> NRAI's national involvement is the tell. This isn't a local spat that stays local — it's the same commission-and-hidden-fee structure every restaurant on these platforms deals with, and NRAI has an active antitrust complaint against both platforms already in motion. A concession won in Bengaluru becomes the reference point every other city's association points to next.</p>
+<p><strong>What to actually do with this, this week:</strong></p>
+<ul>
+<li>Pull your last two payout statements and calculate your <em>real</em> deduction — commission + discounts you didn't sign off on + ad charges + gateway fees — as a percentage of gross bill, not the headline commission number.</li>
+<li>If that number is meaningfully above the commission rate on your contract, you have a specific, documentable ask, not a general complaint.</li>
+<li>Don't wait for Bengaluru's outcome to renegotiate your own account manager relationship — the leverage argument (transparent payouts, no auto-renewed ad spend) applies everywhere right now, while it's in the news cycle.</li>
+</ul>
+<p><em>This is moving quickly and the August 31 outcome wasn't confirmed in the sources available at the time of writing — treat the boycott's final resolution as unconfirmed and worth checking before you quote it to anyone.</em></p></div>
+<div class="section"><span class="tag">Platform Watch</span><h2>The quick commerce number every FMCG founder should have memorized</h2><p>India's quick commerce market is projected to grow from <strong>$6.78 billion in 2025 to $12.97 billion by 2029</strong> — a 17.6% compound annual growth rate, following an eye-watering 71.2% CAGR in the four years before that. FY2025 gross order value already crossed roughly ₹64,000 crore, more than double the year before.</p>
+<p>The part that should change how you plan, not just how you feel about the category: quick commerce now accounts for <strong>close to a third of online FMCG purchases in urban households</strong>. It has stopped being a "nice-to-have" channel and become a default one for a meaningful slice of your addressable market. Blinkit, Zepto and Swiggy Instamart hold the lead; JioMart and BigBasket (Tata) are scaling in as credible challengers, and the long-range outlook puts the market near $30 billion by FY2030 — but concentrated among players (and brands) with real logistics discipline, not just presence.</p>
+<p>Two growth vectors matter more than "get listed everywhere": <strong>Tier 2/3 city penetration</strong>, which is still shallow, and <strong>category broadening beyond groceries</strong> into higher-margin lines like prepared food and beauty — categories where a smaller, sharper brand can out-margin a general grocery SKU.</p>
+<p><strong>Founder takeaway:</strong> listing fees on these platforms typically return as ad credits that expire within 12 months — which means the platform, not you, has effectively pre-committed your next year of marketing spend the moment you sign. Five SKUs across three cities can put a self-funded brand roughly ₹3.75 lakh in before a single order ships. The founders who do well here start with one SKU in one city, learn the actual unit economics — landed margin after commission, ad spend and returns — and <em>then</em> expand, rather than diversifying across three platforms to "look" scaled.</p></div>
+<div class="section"><span class="tag">Global Trend Radar</span><h2>What's making global food news, and whether it travels to India</h2><p>A quick, honest read on the trends dominating global F&amp;B conversation right now — and whether each one is a real opportunity here or mostly noise for an Indian founder.</p>
+<p><strong>1. The "Protein Powerhouse" trend.</strong> Nearly 60% of global consumers are actively seeking high-protein foods and drinks, with GLP-1 medication use in the West partly driving demand for lower-fat, higher-protein options — cottage cheese and processed cheese innovation is a specific beneficiary. <strong>Will it work in India?</strong> Partially, and it already is — protein bars, whey-fortified snacks, and high-protein dairy are a genuinely growing Indian category, especially in metro fitness-conscious segments. The GLP-1-driven angle is far less relevant here (limited penetration), so lead with fitness and value framing, not the weight-loss-drug angle that's driving it globally.</p>
+<p><strong>2. "Gut Health Hub."</strong> Over three in five Gen Z and Millennial consumers globally say they manage gut health through diet; probiotic, prebiotic and fiber-forward products are expanding into unexpected categories, including carbonated soft drinks making gut-health claims. <strong>Will it work in India?</strong> Yes, and arguably India has a head start nobody's marketing properly — curd, buttermilk, and probiotic drinks are already culturally embedded. The opportunity for FMCG founders here isn't inventing the category, it's <em>modernizing the packaging and claims</em> on something Indian households already trust, for a younger, label-reading buyer.</p>
+<p><strong>3. "Layers of Delight" — indulgence with premium, multi-textural experiences.</strong> Global consumers are prioritizing rich, bold flavors and layered textures (think elaborate desserts, crunchy coatings) over sparse "healthy" formats. <strong>Will it work in India?</strong> Strongly yes — Indian dessert and snacking culture is built on richness and texture contrast already (think kaju katli, jalebi, mithai layering). The white space is applying that indulgence logic to newer formats — packaged desserts, ice cream, bakery — rather than treating indulgence and premiumization as a Western import.</p>
+<p><strong>4. Foodservice-to-retail pipeline (Asia).</strong> Flavors that start on restaurant menus — matcha, Indian masala, gochujang — are migrating into packaged retail products across Asia; bubble tea is expanding into instant kit formats. <strong>Will it work in India?</strong> This one cuts both ways and is worth watching closely: Indian masala and regional spice profiles are <em>already</em> the ones traveling outward into global packaged goods — which is a genuine export and premium-packaging opportunity for FMCG founders here, more than an import trend. The instant-kit format (a restaurant-menu item turned into a DIY packaged product) is the transferable mechanic worth testing locally with a regional Indian dish, not the specific matcha/gochujang flavors themselves.</p></div>
+<div class="section takeaway"><span class="tag">One Tactical Takeaway</span><h2>Recompute your real take-home</h2><p>Whichever vertical you're in, this week's homework is the same exercise: <strong>recompute your real take-home</strong> — prime cost if you're foodservice, landed margin after commission and ad spend if you're on quick commerce — using your actual last-30-days numbers, not last quarter's estimate. Both of this issue's biggest stories (the commission fight, the quick commerce data) come down to founders who know their number versus founders who are guessing.</p></div>
+<div class="section ask"><span class="tag">Ask The Room</span><h2>One question for both rooms</h2><p><em>What's the one line item in your P&amp;L you've been meaning to recalculate properly for months and keep estimating instead?</em> Reply and tell us — we collect these and turn the most common ones into future issues, no names attached.</p></div>
+</div></main>
+<footer><div class="wrap"><div class="brand-line">HUNGRYBLR</div>
+<p><strong>HUNGRYBLR</strong> is Bangalore's founder community for food, beverage &amp; FMCG brands — Builders (₹999/yr), Operators, and invite-only Circle. <a href="https://hungryblr.in">hungryblr.in</a> · @hungryblr</p>
+<p class="disclaimer">Sources: Deccan Herald, The Week, NewsBytes, The News Minute, GlobeNewswire (India Quick Commerce Report 2026), Innova Market Insights (Global Food Trends, July 2026). Figures reported by third parties as of early August–September 2026; re-verify time-sensitive figures (the boycott outcome especially) before repeating them as settled fact.</p></div></footer></body></html>
