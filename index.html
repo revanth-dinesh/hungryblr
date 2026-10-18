@@ -1584,7 +1584,7 @@ const NEWSLETTER_FEED_URL = "https://script.google.com/macros/s/AKfycbybaK3mVkiU
     const m = String(d||'').match(/^([A-Za-z]{3})[a-z]*\s+(\d{1,2})/);
     return m ? m[1] + ' ' + m[2] : '';
   }
-  const [a, b] = await Promise.all([getJson('data/newsletters.json'), getJson(NEWSLETTER_FEED_URL)]);
+  const [a, b] = await Promise.all([getJson('data/newsletters.json').then(a => a.length ? a : getJson('newsletters.json')), getJson(NEWSLETTER_FEED_URL)]);
   const map = new Map();
   b.forEach(i => { if(i && i.IssueNumber !== '' && i.BodyHTML) map.set(Number(i.IssueNumber), i); });
   a.forEach(i => { if(i && i.IssueNumber !== '' && i.BodyHTML) map.set(Number(i.IssueNumber), i); });

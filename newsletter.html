@@ -1059,7 +1059,7 @@ async function loadIssues(){
   try{
     const sheetUrl = (NEWSLETTER_FEED_URL && NEWSLETTER_FEED_URL.indexOf('__') !== 0) ? NEWSLETTER_FEED_URL : null;
     const [staticIssues, sheetIssues] = await Promise.all([
-      fetchJson('data/newsletters.json'),
+      fetchJson('data/newsletters.json').then(a => a.length ? a : fetchJson('newsletters.json')),
       sheetUrl ? fetchJson(sheetUrl) : Promise.resolve([])
     ]);
 
