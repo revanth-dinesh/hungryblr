@@ -774,6 +774,7 @@ footer{background:var(--black);color:#888;padding:56px 0 28px;border-top:1px sol
 .nl-page-hero p{max-width:640px;font-size:17px;color:#D8D8D6;}
 
 .nl-issue-wrap{max-width:760px;margin:0 auto;}
+.nl-issue-card,.nl-archive details{scroll-margin-top:80px;}
 .nl-issue-card{
   background:var(--white);border:1px solid var(--border);border-radius:4px;
   padding:40px 44px;margin-bottom:14px;
@@ -1013,6 +1014,7 @@ function renderIssue(issue, isLatest){
   const wrap = document.createElement(isLatest ? 'div' : 'details');
   if (isLatest){
     wrap.className = 'nl-issue-card';
+    wrap.id = 'issue-' + issue.IssueNumber;
     wrap.innerHTML = `
       <div class="nl-issue-eyebrow">Issue ${issue.IssueNumber} · Latest</div>
       <div class="nl-issue-date">${issue.Date}</div>
@@ -1021,6 +1023,7 @@ function renderIssue(issue, isLatest){
       <div class="nl-article">${issue.BodyHTML}</div>
     `;
   } else {
+    wrap.id = 'issue-' + issue.IssueNumber;
     wrap.innerHTML = `
       <summary><span>Issue ${issue.IssueNumber}: ${issue.Title}</span><span class="nl-arch-date">${issue.Date}</span></summary>
       <div class="nl-article">${issue.BodyHTML}</div>
@@ -1084,6 +1087,12 @@ async function loadIssues(){
       archive.className = 'nl-archive';
       rest.forEach(issue => archive.appendChild(renderIssue(issue, false)));
       root.appendChild(archive);
+    }
+    // Deep link from the homepage list, e.g. newsletter.html#issue-7
+    const target = location.hash && document.querySelector(location.hash.replace(/[^#\w-]/g, ''));
+    if (target){
+      if (target.tagName === 'DETAILS') target.open = true;
+      setTimeout(() => target.scrollIntoView({behavior:'smooth', block:'start'}), 150);
     }
   } catch(err){
     root.innerHTML = '<div class="nl-empty">Couldn\'t load the newsletter archive right now, try refreshing, or subscribe below to get issues by email.</div>';
