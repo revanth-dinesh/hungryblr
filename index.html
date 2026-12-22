@@ -1502,13 +1502,35 @@ panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
   toggle.textContent='☰';
 }));
 
-// ── Newsletter form
+// ── Newsletter form: saves each subscriber to the same sheet as the join form
 const nlForm=document.getElementById('nlForm');
-nlForm.addEventListener('submit',e=>{
+nlForm.addEventListener('submit',async e=>{
   e.preventDefault();
-  nlForm.style.display='none';
-  document.getElementById('nlNote').style.display='none';
-  document.getElementById('nlSuccess').style.display='block';
+  const btn=nlForm.querySelector('button[type="submit"]');
+  const note=document.getElementById('nlNote');
+  const done=()=>{
+    nlForm.style.display='none';
+    note.style.display='none';
+    document.getElementById('nlSuccess').style.display='block';
+  };
+  if(nlForm.elements.hb_hp.value){done();return;} // filled only by bots
+  const label=btn.textContent;
+  btn.disabled=true;btn.textContent='Subscribing…';
+  try{
+    await fetch("https://script.google.com/macros/s/AKfycbyLGbCgt968E5LrCaVHhWiGwfveHChRk85SYnyj-pcp9hzzbsh3bi6QyQSTBkgUpFCz2A/exec",{
+      method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},
+      body:JSON.stringify({
+        name:nlForm.querySelector('input[autocomplete="name"]').value.trim(),
+        email:nlForm.querySelector('input[type="email"]').value.trim(),
+        stage:'Newsletter subscriber',
+        heardFrom:'Newsletter form (homepage)'
+      })
+    });
+    done();
+  }catch(err){
+    btn.disabled=false;btn.textContent=label;
+    note.textContent="That didn't go through. Please try again, or email hungryblr1@gmail.com.";
+  }
 });
 </script>
 
