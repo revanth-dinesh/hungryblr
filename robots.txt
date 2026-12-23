@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+Disallow: /issues/
+
+Sitemap: https://hungryblr.in/sitemap.xml

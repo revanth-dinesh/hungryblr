@@ -1,0 +1,27 @@
+# When a new issue is uploaded to issues/ (or a page template changes), rebuild the site.
+name: Build site
+on:
+  push:
+    branches: [main]
+    paths: ['issues/**', 'tools/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: build
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install beautifulsoup4==4.12.3
+      - run: python tools/build.py
+      - run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "HUNGRYBLR site"
+            git config user.email "hungryblr1@gmail.com"
+            git add -A && git commit -m "Rebuild pages" && git push
+            gh api -X POST "repos/${{ github.repository }}/pages/builds"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
