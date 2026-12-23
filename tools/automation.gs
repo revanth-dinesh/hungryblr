@@ -53,7 +53,7 @@ function setUp() {
     try { razorpay_('get', 'payment_links?count=1'); pay = 'Razorpay is connected.'; }
     catch (e) { pay = 'Razorpay refused the keys. Check them and run Set up again.'; }
   }
-  ui.alert('Set up is done', pay + '\n' + (p.getProperty('WHATSAPP_LINK') ? 'Group link saved.' : 'No WhatsApp link yet, so nobody can be let in.') + '\nEmails go out from ' + Session.getEffectiveUser().getEmail() + '.', ui.ButtonSet.OK);
+  ui.alert('Set up is done', pay + '\n' + (p.getProperty('WHATSAPP_LINK') ? 'Group link saved.' : 'No WhatsApp link yet, so nobody can be let in.') + '\nEmails go out from ' + (canSendAsOwner_() ? OWNER : Session.getEffectiveUser().getEmail() + '. To use ' + OWNER + ', add it in Gmail settings, Accounts, Send mail as') + '.', ui.ButtonSet.OK);
 }
 
 // Copies people already in the old Responses tab: newsletter emails, and anyone who joined from the new site before set up.
@@ -336,7 +336,12 @@ function hi_(name) { return 'Hi ' + (clean_(name).split(/\s+/)[0] || 'there').sl
 function day_(d) { return Utilities.formatDate(new Date(d), 'Asia/Kolkata', 'd MMMM yyyy'); }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function sign_(v) { return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(String(v), props_().getProperty('SECRET') || Utilities.getUuid())).slice(0, 32); }
-function mail_(to, subject, text, replyTo) { MailApp.sendEmail({ to: to, subject: String(subject).replace(/[\r\n]+/g, ' ').slice(0, 200), body: text, name: to === OWNER ? 'HUNGRYBLR website' : 'Revanth, HUNGRYBLR', replyTo: replyTo || OWNER }); }
+function canSendAsOwner_() { return Session.getEffectiveUser().getEmail() === OWNER || GmailApp.getAliases().indexOf(OWNER) >= 0; }
+function mail_(to, subject, text, replyTo) { // goes out from OWNER once that address is added in Gmail, Accounts, "Send mail as"
+  var o = { name: to === OWNER ? 'HUNGRYBLR website' : 'Revanth, HUNGRYBLR', replyTo: replyTo || OWNER };
+  if (GmailApp.getAliases().indexOf(OWNER) >= 0) o.from = OWNER;
+  GmailApp.sendEmail(to, String(subject).replace(/[\r\n]+/g, ' ').slice(0, 200), text, o);
+}
 function slowDown_(email) {
   var c = CacheService.getScriptCache();
   [[email, 6], ['everyone', 80]].forEach(function (x) {
