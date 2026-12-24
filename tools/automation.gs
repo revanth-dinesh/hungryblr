@@ -5,6 +5,8 @@
  *   Founder or Vendor joins  -> makes a Razorpay link, checks the payment, emails the group link, records the member
  *   Circle application       -> emails you an Approve / Decline page; on approve, emails them the group link
  *   Newsletter sign-up       -> saves them; emails every subscriber when a new issue goes up on the site
+ *   Question from the Answers page -> saves it and emails you
+ *   Members who tick "show my name" -> appear on the home page by themselves once there are eight of them
  *   Co-founder / partner     -> saves it, emails you, sends them a short reply
  *   14 days before a year ends -> emails a renewal link. When it ends, tells you who to remove from WhatsApp
  *   Every Monday             -> emails you a short summary
@@ -18,7 +20,7 @@ var HELP = 'WhatsApp 90194 14130';
 var PRICE = { member: 4999, vendor: 9999 };
 var LABEL = { member: 'Founder', vendor: 'Vendor', circle: 'Circle' };
 var COLS = {
-  Members: ['Id', 'Added', 'Type', 'Status', 'Name', 'Business', 'Business type', 'Phone', 'Email', 'Link', 'About', 'Newsletter', 'Joined', 'Ends', 'Ref', 'Razorpay link id', 'Payment link', 'Link state', 'Payment id', 'Reminded'],
+  Members: ['Id', 'Added', 'Type', 'Status', 'Name', 'Business', 'Business type', 'Phone', 'Email', 'Link', 'About', 'Newsletter', 'Joined', 'Ends', 'Ref', 'Razorpay link id', 'Payment link', 'Link state', 'Payment id', 'Reminded', 'Show on site'],
   Subscribers: ['Email', 'Added', 'Status', 'Last issue sent'],
   Enquiries: ['Added', 'Type', 'Name', 'Business', 'Phone', 'Email', 'Link', 'Heard from', 'Message']
 };
@@ -66,7 +68,7 @@ function bringIn_() {
     if (m) {
       if (!find_('Members', function (x) { return x.Email === email && x.Type === LABEL[m[1]]; }))
         add_('Members', { Id: id_(), Added: r[0], Type: LABEL[m[1]], Status: m[1] === 'circle' ? 'To review' : 'Waiting', Name: r[1], Business: r[2], 'Business type': r[3], Phone: r[5], Email: email, Link: r[7], About: r[10] });
-    } else if (!/co-founder|partner/i.test(stage + r[3])) subscribe_(email);
+    } else if (!/co-founder|partner|question/i.test(stage + r[3])) subscribe_(email);
   });
   props_().setProperty('BROUGHT_IN', 'yes');
   rows_('Members').forEach(function (m) { if (m.Status === 'To review') askReview_(m); });
@@ -82,7 +84,7 @@ function doPost(e) {
     slowDown_(d.email);
     if (kind === 'member' || kind === 'vendor' || kind === 'circle') return json_(join_(kind, d));
     if (kind === 'subscribe') { subscribe_(d.email); return json_({ status: 'success' }); }
-    if (kind === 'cofounder' || kind === 'partner') return json_(enquiry_(kind, d));
+    if (kind === 'cofounder' || kind === 'partner' || kind === 'question') return json_(enquiry_(kind, d));
     throw new Error('Unknown form.');
   } catch (err) {
     return json_({ status: 'error', message: err.message });
@@ -95,7 +97,10 @@ function doGet(e) {
   if (q.unsub && q.t === sign_(q.unsub)) return unsubPage_(q.unsub, q.t);
   if (q.stats) {
     var active = rows_('Members').filter(function (m) { return m.Status === 'Active'; });
-    return json_({ payments: paymentsOn_(), members: active.length, circle: active.filter(function (m) { return m.Type === 'Circle'; }).length });
+    var shown = active.filter(function (m) { return m['Show on site'] === 'Yes'; }).reverse().slice(0, 60).map(function (m) { // only people who ticked the box, and only these two details
+      return { name: String(m.Name), business: /^\W*(not yet|none|no|na|nil)?\W*$/i.test(m.Business) ? '' : String(m.Business) };
+    });
+    return json_({ payments: paymentsOn_(), members: active.length, circle: active.filter(function (m) { return m.Type === 'Circle'; }).length, people: shown });
   }
   return json_({ status: 'ok' });
 }
@@ -106,7 +111,7 @@ function join_(kind, d) {
     var type = LABEL[kind], m = find_('Members', function (x) { return x.Email === d.email && x.Type === type; });
     if (d.news === 'yes') subscribe_(d.email);
     if (m && m.Status === 'Active') { welcome_(m); return { status: 'already' }; }
-    var v = { Name: clean_(d.name), Business: clean_(d.business), 'Business type': clean_(d.businessType), Phone: clean_(d.phone), Link: clean_(d.link), About: clean_(d.about) };
+    var v = { Name: clean_(d.name), Business: clean_(d.business), 'Business type': clean_(d.businessType), Phone: clean_(d.phone), Link: clean_(d.link), About: clean_(d.about), 'Show on site': d.show === 'yes' ? 'Yes' : '' };
     if (!m) { v.Id = id_(); v.Added = new Date(); v.Type = type; v.Email = d.email; v.Status = kind === 'circle' ? 'To review' : 'Waiting'; m = add_('Members', v); }
     else {
       if (m.Status === 'Expired' || m.Status === 'Declined') v.Status = kind === 'circle' ? 'To review' : 'Waiting';
@@ -119,10 +124,11 @@ function join_(kind, d) {
 }
 
 function enquiry_(kind, d) {
-  var co = kind === 'cofounder';
-  add_('Enquiries', { Added: new Date(), Type: co ? 'Co-founder' : 'Partner', Name: clean_(d.name), Business: clean_(d.business), Phone: clean_(d.phone), Email: d.email, Link: clean_(d.instagram), 'Heard from': clean_(d.heardFrom), Message: clean_(d.goals) });
-  mail_(OWNER, (co ? 'Co-founder application: ' : 'Partner enquiry: ') + clean_(d.name), [clean_(d.name) + ', ' + clean_(d.business), clean_(d.phone), d.email, clean_(d.instagram), '', clean_(d.goals)].join('\n'), d.email);
-  mail_(d.email, co ? 'Got your co-founder application' : 'Got your message', hi_(d.name) + (co
+  var type = { cofounder: 'Co-founder', partner: 'Partner', question: 'Question' }[kind];
+  add_('Enquiries', { Added: new Date(), Type: type, Name: clean_(d.name), Business: clean_(d.business), Phone: clean_(d.phone), Email: d.email, Link: clean_(d.instagram), 'Heard from': clean_(d.heardFrom), Message: clean_(d.goals) });
+  if (kind === 'question') { mail_(OWNER, 'Question from the website', clean_(d.goals) + '\n\nFrom ' + d.email + '. Reply to this email to answer them.', d.email); return { status: 'success' }; }
+  mail_(OWNER, (kind === 'cofounder' ? 'Co-founder application: ' : 'Partner enquiry: ') + clean_(d.name), [clean_(d.name) + ', ' + clean_(d.business), clean_(d.phone), d.email, clean_(d.instagram), '', clean_(d.goals)].join('\n'), d.email);
+  mail_(d.email, kind === 'cofounder' ? 'Got your co-founder application' : 'Got your message', hi_(d.name) + (kind === 'cofounder'
     ? 'Thanks for writing in. I read every application myself. If it looks like a fit, I will message you on WhatsApp.'
     : 'Thanks for getting in touch with HUNGRYBLR. I will read it and reply to this email.') + '\n\nRevanth');
   return { status: 'success' };
@@ -207,13 +213,13 @@ function emailWaiting() {
 
 // ---------- Circle approval ----------
 function askReview_(m) {
-  mail_(OWNER, 'Circle application: ' + m.Name, [m.Name + ', ' + m.Business, m['Business type'], m.About, m.Link, m.Phone, m.Email, '', 'Approve or decline:', EXEC + '?review=' + m.Id + '&t=' + sign_(m.Id)].join('\n'), m.Email);
+  mail_(OWNER, 'Circle application: ' + m.Name, [m.Name + ', ' + m.Business, m.About, m.Link, m.Phone, m.Email, '', 'Approve or decline:', EXEC + '?review=' + m.Id + '&t=' + sign_(m.Id)].join('\n'), m.Email);
 }
 function reviewPage_(id, t) {
   var m = find_('Members', function (x) { return x.Id === id; });
   if (!m) return html_('<h1>Not found</h1>');
   var done = m.Status !== 'To review';
-  return html_('<h1>' + esc_(m.Name) + '</h1><p>' + [m.Business, m['Business type'], m.About, m.Link, m.Phone, m.Email].map(esc_).join('<br>') + '</p>' +
+  return html_('<h1>' + esc_(m.Name) + '</h1><p>' + [m.Business, m.About, m.Link, m.Phone, m.Email].map(esc_).join('<br>') + '</p>' +
     (done ? '<p><b>' + esc_(m.Status) + '</b></p>' : '<p id="b"><button onclick="go(\'yes\')">Approve and send group link</button> <button class="no" onclick="go(\'no\')">Decline</button></p>') +
     '<script>function go(a){var b=document.getElementById("b");b.textContent="Saving";google.script.run.withSuccessHandler(function(r){b.textContent=r}).withFailureHandler(function(){b.textContent="That did not work. Reload and try again."}).decide(' + JSON.stringify(id) + ',' + JSON.stringify(t) + ',a)}</script>');
 }
