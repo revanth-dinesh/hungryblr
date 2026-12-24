@@ -132,14 +132,6 @@ if (count) fetch(API + '?stats=1').then(r => r.json()).then(s => {
   if (s.circle >= 10) { count.textContent = s.circle + ' experienced founders have joined so far.'; count.hidden = false; }
 }).catch(() => {});
 
-// Notice
-if (!store.get('hb_cookie_consent')) {
-  const c = document.createElement('div');
-  c.className = 'cookie'; c.setAttribute('role', 'region'); c.setAttribute('aria-label', 'Privacy notice');
-  c.innerHTML = 'No ad tracking on this site. <a href="/privacy.html">Privacy policy</a><br><button class="btn small">Got it</button>';
-  $('button', c).onclick = () => { store.set('hb_cookie_consent', '1'); c.remove(); };
-  document.body.append(c);
-}
 if (CLOUDFLARE_TOKEN) {
   const s = document.createElement('script');
   s.defer = true; s.src = 'https://static.cloudflareinsights.com/beacon.min.js'; s.dataset.cfBeacon = JSON.stringify({ token: CLOUDFLARE_TOKEN });
