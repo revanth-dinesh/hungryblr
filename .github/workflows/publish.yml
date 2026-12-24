@@ -1,4 +1,4 @@
-# When a new issue is uploaded to issues/ (or a page template changes), rebuild the site.
+# When a new issue is uploaded to issues/ (or an answer or page template changes), rebuild the site.
 name: Build site
 on:
   push:
@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install beautifulsoup4==4.12.3
+      - run: pip install beautifulsoup4==4.12.3 pillow==13.0.0
       - run: python tools/build.py
       - run: |
           if [ -n "$(git status --porcelain)" ]; then

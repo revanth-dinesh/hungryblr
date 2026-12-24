@@ -137,7 +137,9 @@ def dishes():
     for n, (name, x, y, s, m) in enumerate(DISHES):
         big = s > 200
         st = f"--x:{x};--y:{y};--s:{s};--i:{n % 9}" + "".join(f";--{k}:{v}" for k, v in m.items())
-        src = f'src="/assets/img/plate-{name}.webp"' + (f' srcset="/assets/img/plate-{name}-s.webp 360w,/assets/img/plate-{name}.webp 720w" sizes="(max-width:860px) {m.get("ms", 1)}vw, {s}px"' if big else "")
+        small = "-s" if not big and (ROOT / f"assets/img/plate-{name}-s.webp").exists() else ""
+        # phones are told a slightly smaller size, so most of them pick the light file
+        src = f'src="/assets/img/plate-{name}{small}.webp"' + (f' srcset="/assets/img/plate-{name}-s.webp 360w,/assets/img/plate-{name}.webp 720w" sizes="(max-width:860px) {round(m.get("ms", 1) * .85)}vw, {s}px"' if big else "")
         c = "dish " + ("l" if x < 0 else "r") + ("" if m else " off") + (" b" if "mb" in m else "")
         out.append(f'<img class="{c}" style="{st}" {src} alt="" width="{s}" height="{s}"{"" if m else " loading=lazy"}>')
     return "\n".join(out)
@@ -288,7 +290,7 @@ def answers_index(answers):
     body = f"""<section class="top find"><div class="wrap"><h1>What are you stuck on?</h1><p class="short">Straight answers for people building food businesses in Bengaluru. Every one is checked, dated and free.</p>
 {ASK.replace('<input type="search"', '<input id="q" type="search"')}</div>
 {plate("thali", "(max-width:860px) 49vw, 540px")}</section>
-<section class="band"><div class="wrap"><div class="results" hidden><h2 tabindex="-1"></h2><ul class="served"></ul></div>
+<section class="band"><div class="wrap"><div class="results" hidden><h2 tabindex="-1"></h2><ul class="hits"></ul></div>
 <h2 class="every">Every answer so far</h2><ul class="served all">{items}</ul></div></section>
 <section class="band news" id="send"><div class="wrap split"><div><h2>Not here? Send it to us</h2><p class="lede">We write up the questions people ask most, and we will email you if we answer yours.</p>
 <p class="lede">Need to know today? <a class="link" href="/join.html?as=member">Join the group</a> and ask people who have done it.</p></div>

@@ -183,7 +183,7 @@ if (ask) {
       found.replaceChildren(...hits.slice(0, 4).map(row), more); found.hidden = false; if (table) table.classList.add('asking');
     }
   };
-  const close = () => { found.hidden = true; if (table) table.classList.remove('asking'); };
+  const close = () => { turn++; found.hidden = true; if (table) table.classList.remove('asking'); };
   field.addEventListener('focus', () => { load().catch(() => { index = null; }); if (!results && field.value.trim()) show(); });
   field.addEventListener('input', show);
   document.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => { field.value = b.textContent; field.focus({ preventScroll: true }); show(); }));
@@ -196,7 +196,7 @@ if (ask) {
     document.addEventListener('click', e => { if (!ask.contains(e.target) && !e.target.closest('.chips')) close(); });
     ask.addEventListener('focusout', e => { if (e.relatedTarget && !ask.contains(e.relatedTarget) && !e.relatedTarget.closest('.chips')) close(); });
     ask.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { close(); field.focus(); }
+      if (e.key === 'Escape') { field.focus(); close(); }
       if (found.hidden || !/^Arrow(Up|Down)$/.test(e.key)) return;
       e.preventDefault();
       const all = [field, ...found.querySelectorAll('a')], at = all.indexOf(document.activeElement);
@@ -220,7 +220,7 @@ const SUM = {
 document.querySelectorAll('.calc').forEach(form => {
   form.addEventListener('submit', e => e.preventDefault());
   form.addEventListener('input', () => {
-    const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, Number(x)]));
+    const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, x === '' && k !== 'off' ? NaN : Number(x)]));
     if (!form.checkValidity() || Object.values(v).some(n => !isFinite(n))) return;
     const [big, rest] = SUM[form.dataset.calc](v);
     $('output', form).replaceChildren(make('b', big), rest);
