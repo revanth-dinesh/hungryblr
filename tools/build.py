@@ -202,7 +202,8 @@ def page(title, desc, body, path="", image="assets/og/home.jpg", current="", ind
 <ul><li><a href="/join.html">Join</a></li><li><a href="/answers/">Answers</a></li><li><a href="/newsletter/">Newsletter</a></li></ul>
 <ul><li><a href="/cofounder.html">Co-founder</a></li><li><a href="/partners.html">Partners</a></li><li><a href="/#founder">Why I started this</a></li></ul>
 <ul><li><a href="https://wa.me/919019414130">WhatsApp 90194 14130</a></li><li><a href="mailto:hungryblr1@gmail.com">hungryblr1@gmail.com</a></li><li><a href="https://instagram.com/hungryblr">Instagram @hungryblr</a></li></ul>
-<p class="tiny">HUNGRYBLR is run by Scoops N Swirls Ice Cream LLP, Bengaluru. No ad tracking on this site. <a href="/privacy.html">Privacy</a>, <a href="/terms.html">terms</a> and <a href="/photos.html">photo credits</a>.</p>
+<ul class="fine"><li><a href="/about.html">About us</a></li><li><a href="/pricing.html">Pricing</a></li><li><a href="/contact.html">Contact us</a></li><li><a href="/refunds.html">Refunds</a></li><li><a href="/shipping.html">Shipping</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/photos.html">Photo credits</a></li></ul>
+<p class="tiny">HUNGRYBLR is run by Scoops N Swirls Ice Cream LLP, Bengaluru. No ad tracking on this site.</p>
 </div></footer>
 <nav class="dock" aria-label="Quick links">{dock}</nav>
 <script src="/assets/site.js?v={V}" defer></script>
@@ -370,7 +371,8 @@ def main():
           "<script>var m=location.hash.match(/issue-(\\d+)/);location.replace('/newsletter/'+(m?'issue-'+m[1].padStart(2,'0')+'.html':''))</script>"
           '<meta http-equiv="refresh" content="1;url=/newsletter/"><a href="/newsletter/">The newsletter has moved here</a></html>')
 
-    fill = {"DISHES": dishes(), "ASK": ASK + CHIPS, "LEAD": lead(issues[0]), "ISSUES": rows(issues[1:4]), "COUNT": str(len(issues)), "SUBSCRIBE": SUBSCRIBE}
+    fill = {"DISHES": dishes(), "ASK": ASK + CHIPS, "LEAD": lead(issues[0]), "ISSUES": rows(issues[1:4]), "COUNT": str(len(issues)), "SUBSCRIBE": SUBSCRIBE,
+            "MENU": (ROOT / "tools/menu.html").read_text(encoding="utf-8").strip()}  # the prices, on the home and pricing pages
     home = [{"@context": "https://schema.org", **PUBLISHER, "email": "hungryblr1@gmail.com", "sameAs": ["https://instagram.com/hungryblr"], "areaServed": "Bengaluru"},
             {"@context": "https://schema.org", "@type": "WebSite", "name": "HUNGRYBLR", "url": SITE + "/"}]
     for t in sorted((ROOT / "tools/pages").glob("*.html")):
@@ -393,7 +395,7 @@ def main():
 
     top = issues[0]
     write("latest.json", json.dumps({"number": top["IssueNumber"], "title": top["Title"], "summary": top["Subtitle"], "url": f'{SITE}/{url_of(top["IssueNumber"])}'}, ensure_ascii=False))
-    urls = ["", "join.html", "answers/"] + [a["url"] for a in answers] + ["newsletter/", "cofounder.html", "partners.html", "privacy.html", "terms.html", "photos.html"] + [url_of(i["IssueNumber"]) for i in issues]
+    urls = ["", "join.html", "answers/"] + [a["url"] for a in answers] + ["newsletter/", "about.html", "pricing.html", "cofounder.html", "partners.html", "contact.html", "refunds.html", "shipping.html", "privacy.html", "terms.html", "photos.html"] + [url_of(i["IssueNumber"]) for i in issues]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /tools/\nDisallow: /issues/\n\nSitemap: {SITE}/sitemap.xml\n")
     print(f"Built {len(issues)} issues and {len(answers)} answers. Latest issue: {top['IssueNumber']}")

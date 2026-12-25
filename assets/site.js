@@ -49,7 +49,7 @@ document.querySelectorAll('form.subscribe').forEach(form => wire(form, f => ({
 
 const join = $('#join');
 if (join) {
-  const PAID = ['Pay on Razorpay by UPI, card or netbanking.', 'The group link comes to your email straight away.', 'Say who you are, what you are building and the one thing you are stuck on.'];
+  const PAID = ['Pay on Razorpay by UPI, card or netbanking. It shows our company name, Scoops N Swirls Ice Cream LLP.', 'The group link comes to your email straight away.', 'Say who you are, what you are building and the one thing you are stuck on.'];
   const T = {
     member: { go: 'Pay ₹4,999 and join', about: 'What are you building?', hint: 'Like a cloud kitchen in HSR', promise: 'I will not use the group to advertise.', steps: PAID },
     circle: { go: 'Apply to Circle', about: 'What have you built?', hint: 'Brand names, and how many years', promise: 'I am happy to help when someone in the group asks about something I know.', link: 'Instagram or website',
@@ -142,6 +142,8 @@ if (ask) {
     return x.slice(1) === y.slice(1) || x === y.slice(1) || x.slice(1) === y || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
   };
   const PAGES = [['Join the group', 'Founders ₹4,999 a year, Circle free, vendors ₹9,999 a year.', '/join.html', 'join membership member price cost fee whatsapp group sign circle vendor pay', 1],
+    ['Cancellations and refunds', 'You can ask for a refund within 7 days. See the conditions.', '/refunds.html', 'refund cancel cancellation money back', 1],
+    ['Contact us', 'WhatsApp, phone and email.', '/contact.html', 'contact phone number email whatsapp call reach', 1],
     ['I am looking for a co-founder', 'One person in Bengaluru, 20 hours a week or more.', '/cofounder.html', 'cofounder co founder partner job hiring work with revanth', 0],
     ['Partner with us', 'Sponsor the newsletter, offer members a deal or lend a room.', '/partners.html', 'sponsor advertise brand deal event venue collaborate partner', 0]];
   let index;

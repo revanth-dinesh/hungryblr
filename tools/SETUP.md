@@ -4,13 +4,17 @@ Until this is done the site still works: people who try to join are saved in you
 
 Done on 24 December 2026: the private WhatsApp link is saved in the script and the old public link no longer works, and member emails can go out from hungryblr1@gmail.com.
 
-1. **Razorpay:** Account & Settings, API Keys. If a live key already exists, check what uses it before regenerating, because the old one stops working. Copy the Key Id and Key Secret.
-2. **Set up:** open the "HungryBLR Join Form" sheet, signed in as revanth110022@gmail.com (the account that owns it). In the HUNGRYBLR menu choose "1. Set up" and allow access, then choose "1. Set up" again. Leave the WhatsApp box empty (it is already saved) and paste the two Razorpay keys.
+1. **Razorpay:** it gives live keys only after it approves the website. Account & Settings, Business website detail, Add website/app details, and give it `https://hungryblr.in` with these pages: `about.html`, `contact.html`, `pricing.html`, `terms.html`, `privacy.html`, `refunds.html`, `shipping.html`. Once it is approved, switch to Live Mode, then Account & Settings, API Keys, Generate Key. A live key starts with `rzp_live_`. If one already exists, check what uses it before making a new one, because the old one stops working.
+2. **Set up:** open the "HungryBLR Join Form" sheet, signed in as revanth110022@gmail.com (the account that owns it). In the HUNGRYBLR menu choose "1. Set up" and allow access, then choose "1. Set up" again. Leave the WhatsApp box empty (it is already saved) and paste the two Razorpay keys. You can do this before Razorpay approves the site: leave the key boxes empty, and choose "1. Set up" again when you have them. A test key (`rzp_test_`) is refused on purpose, because it would let people in without paying.
 3. **Go live, only after step 2:** Extensions, Apps Script. The code there should be the same as `tools/automation.gs`. Then Deploy, Manage deployments, pencil icon, Version: New version, Deploy. Do not choose "New deployment": that changes the address.
 4. **Test:** join on the site yourself. You can refund the payment in Razorpay.
 5. If anyone was waiting, choose "2. Email payment links to people waiting".
 
 Never paste the Key Secret into the website, GitHub or a chat.
+
+# Changing a price
+
+The prices are written in several files. Search the `tools` and `assets` folders for 4,999, 4999, 9,999 and 9999 and change all of them together. The one that is charged is `PRICE` in `tools/automation.gs`.
 
 # Publishing a newsletter
 

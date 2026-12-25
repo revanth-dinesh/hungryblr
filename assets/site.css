@@ -310,7 +310,8 @@ footer{background:var(--coffee);color:#E9DCCB;padding-block:60px 44px;font-size:
 footer .wrap{display:flex;flex-wrap:wrap;gap:30px 70px;align-items:flex-start}
 footer .brand img{height:46px}
 footer ul{list-style:none}footer li{padding:5px 0}footer a{text-underline-offset:5px;text-decoration-color:#8A6E5A}footer a:hover{text-decoration-color:currentColor}
-footer .tiny{flex-basis:100%;border-top:1px solid #57402F;padding-top:22px;font-size:16px;color:#C9B7A3}
+footer .fine{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 26px;border-top:1px solid #57402F;padding-top:20px;font-size:17px}
+footer .tiny{flex-basis:100%;font-size:16px;color:#C9B7A3}
 
 /* forms */
 input,select,textarea{font:400 19px/1.4 var(--body);color:var(--coffee)}

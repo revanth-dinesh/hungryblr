@@ -35,14 +35,19 @@ function onOpen() {
 }
 
 function setUp() {
-  var ui = SpreadsheetApp.getUi(), p = props_();
+  var ui = SpreadsheetApp.getUi(), p = props_(), skip = false;
   p.setProperty('SHEET', SpreadsheetApp.getActiveSpreadsheet().getId());
   if (!p.getProperty('SECRET')) p.setProperty('SECRET', Utilities.getUuid() + Utilities.getUuid());
   [['WHATSAPP_LINK', 'New WhatsApp group invite link'],
    ['RAZORPAY_KEY_ID', 'Razorpay Key Id (starts with rzp_live_)'],
    ['RAZORPAY_KEY_SECRET', 'Razorpay Key Secret']].forEach(function (q) {
+    if (skip) return;
     var a = ui.prompt(q[1], p.getProperty(q[0]) ? 'Already saved. Leave empty to keep it.' : 'Paste it here. Leave empty to add it later.', ui.ButtonSet.OK);
     var v = a.getResponseText().trim();
+    if (v && q[0] === 'RAZORPAY_KEY_ID' && !/^rzp_live_/.test(v)) {
+      ui.alert('That key was not saved', 'It has to start with rzp_live_. With a test key nobody really pays, and anyone could get into the group with a fake card. Razorpay gives you live keys once it approves hungryblr.in.', ui.ButtonSet.OK);
+      skip = true; return;
+    }
     if (v) p.setProperty(q[0], v);
   });
   Object.keys(COLS).forEach(tab_);
@@ -356,14 +361,20 @@ function slowDown_(email) {
     c.put(k, String(n), 600);
   });
 }
-function paymentsOn_() { var p = props_(); return !!(p.getProperty('RAZORPAY_KEY_ID') && p.getProperty('RAZORPAY_KEY_SECRET')); }
+function paymentsOn_() { var p = props_(); return /^rzp_live_/.test(p.getProperty('RAZORPAY_KEY_ID') || '') && !!p.getProperty('RAZORPAY_KEY_SECRET'); } // never with a test key
 function razorpay_(method, path, body) {
   var p = props_(), o = { method: method, muteHttpExceptions: true, contentType: 'application/json',
     headers: { Authorization: 'Basic ' + Utilities.base64Encode(p.getProperty('RAZORPAY_KEY_ID') + ':' + p.getProperty('RAZORPAY_KEY_SECRET')) } };
-  if (body) o.payload = JSON.stringify(body);
-  var r = UrlFetchApp.fetch('https://api.razorpay.com/v1/' + path, o), t = r.getContentText();
-  if (r.getResponseCode() >= 300) { console.error(path + ' ' + t); throw new Error('Payments are not working right now. Please message us on ' + HELP + '.'); }
-  return JSON.parse(t);
+  for (var tries = 1; ; tries++) {
+    if (body) o.payload = JSON.stringify(body);
+    var r = UrlFetchApp.fetch('https://api.razorpay.com/v1/' + path, o), t = r.getContentText(), code = r.getResponseCode();
+    if (code < 300) return JSON.parse(t);
+    console.error(path + ' ' + code + ' ' + t);
+    if (code === 400 && body && body.customer) { // it refuses some names and phone numbers: they can pay without them, the sheet has both
+      if (body.customer.name) body.customer = { email: body.customer.email }; else delete body.customer;
+    } else if (tries < 4 && (code === 429 || (code >= 500 && method === 'get'))) Utilities.sleep(tries * 1500);
+    else throw new Error('Payments are not working right now. Please message us on ' + HELP + '.');
+  }
 }
 function html_(b) {
   return HtmlService.createHtmlOutput('<style>body{font:18px/1.5 Arial,sans-serif;max-width:560px;margin:40px auto;padding:0 20px;color:#111}button{font:bold 18px Arial;padding:14px 20px;border:0;background:#FFB800;color:#111;cursor:pointer;margin:0 8px 8px 0}.no{background:#eee}</style>' + b)
