@@ -123,7 +123,10 @@ function join_(kind, d) {
       m = set_(m, v);
     }
     if (kind === 'circle') { askReview_(m); return { status: 'review' }; }
-    if (!paymentsOn_()) return { status: 'waitlist' };
+    if (!paymentsOn_()) {
+      mail_(OWNER, 'Wants to join: ' + m.Name + ' (' + type + ')', [m.Name + ', ' + m.Business, m.Phone, m.Email, m.About, '', 'Payments are not on yet, so nobody has been charged. Until then you can send them a payment link from the Razorpay dashboard.'].join('\n'), m.Email);
+      return { status: 'waitlist' };
+    }
     return { status: 'pay', url: payLink_(m) };
   });
 }
